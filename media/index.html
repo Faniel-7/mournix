@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{CSS_URI}}">
+    <title>MOURNIX — The Code Afterlife</title>
+</head>
+<body>
+    <main class="mournix-shell">
+        <header class="world-header">
+            <div>
+                <div class="brand">MOURNIX</div>
+                <div class="subtitle">THE CODE AFTERLIFE</div>
+            </div>
+            <div class="world-status">
+                <span class="status-dot"></span>
+                WORLD ACTIVE
+            </div>
+        </header>
+
+        <section class="world-viewport" aria-label="MOURNIX isometric graveyard">
+            <canvas
+                id="world-canvas"
+                width="480"
+                height="720"
+                aria-label="Click a location to move the gravedigger"
+            ></canvas>
+        </section>
+
+        <footer class="world-footer">
+            <span id="world-message">The forgotten ones are resting...</span>
+            <span class="world-hint">CLICK TO MOVE</span>
+        </footer>
+    </main>
+
+    <script nonce="{{NONCE}}" src="{{WEBVIEW_JS_URI}}"></script>
+</body>
+</html>
