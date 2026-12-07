@@ -4,35 +4,61 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="{{CSP}}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" href="{{CSS_URI}}">
+
     <title>MOURNIX — The Code Afterlife</title>
 </head>
+
 <body>
     <main class="mournix-shell">
+
         <header class="world-header">
             <div>
                 <div class="brand">MOURNIX</div>
                 <div class="subtitle">THE CODE AFTERLIFE</div>
             </div>
+
             <div class="world-status">
                 <span class="status-dot"></span>
                 WORLD ACTIVE
             </div>
         </header>
 
-        <section class="world-viewport" aria-label="MOURNIX isometric graveyard">
-            <canvas
-                id="world-canvas"
-                width="480"
-                height="720"
-                aria-label="Click a location to move the gravedigger"
-            ></canvas>
+        <section
+            class="world-viewport"
+            aria-label="MOURNIX gothic cemetery"
+        >
+            <div class="world-scene">
+
+                <img
+                    id="world-background"
+                    class="world-background"
+                    src="{{BACKGROUND_URI}}"
+                    alt="A moonlit gothic cemetery with ancient gravestones, a chapel, and lanterns"
+                    draggable="false"
+                >
+
+                <canvas
+                    id="world-canvas"
+                    width="480"
+                    height="720"
+                    aria-label="Animated cemetery characters and objects"
+                ></canvas>
+
+            </div>
         </section>
 
         <footer class="world-footer">
-            <span id="world-message">The forgotten ones are resting...</span>
-            <span class="world-hint">CLICK TO MOVE</span>
+            <span id="world-message">
+                The forgotten ones are resting...
+            </span>
+
+            <span class="world-hint">
+                THE AFTERLIFE
+            </span>
         </footer>
+
     </main>
 
     <script nonce="{{NONCE}}" src="{{WEBVIEW_JS_URI}}"></script>
