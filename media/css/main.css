@@ -211,3 +211,9 @@ body.paused .world-scene {
         box-shadow: none;
     }
 }
+/* First character movement test */
+#world-canvas {
+    pointer-events: auto;
+    cursor: crosshair;
+    touch-action: manipulation;
+}
