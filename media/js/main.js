@@ -2,7 +2,6 @@ import './world/world.js';
 
 (() => {
     const vscode = acquireVsCodeApi();
-    const status = document.getElementById('world-status');
 
     window.addEventListener('message', (event) => {
         const message = event.data;
@@ -12,6 +11,8 @@ import './world/world.js';
                 'paused',
                 !message.visible
             );
+
+            window.MournixWorld?.setVisible(message.visible);
         }
     });
 
