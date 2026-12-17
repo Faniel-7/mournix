@@ -86,6 +86,27 @@ export class AfterlifeViewProvider
             )
         );
 
+        const backgroundUri = webview.asWebviewUri(
+    vscode.Uri.joinPath(
+        this.extensionUri,
+        'assets',
+        'environment',
+        'graveyard',
+        'background.png'
+    )
+);
+
+        const walkSheetUri = webview.asWebviewUri(
+            vscode.Uri.joinPath(
+                this.extensionUri,
+                'assets',
+                'characters',
+                'silent-one',
+                'animations',
+                'walk-down-sheet.webp'
+            )
+        );
+
         const nonce = randomBytes(16).toString('base64');
 
         const csp = [
@@ -96,10 +117,12 @@ export class AfterlifeViewProvider
         ].join('; ');
 
         return html
-            .replace('{{CSP}}', csp)
-            .replace('{{CSS_URI}}', cssUri.toString())
-            .replace('{{WEBVIEW_JS_URI}}', webviewJsUri.toString())
-            .replace('{{NONCE}}', nonce);
+    .replace('{{CSP}}', csp)
+    .replace('{{CSS_URI}}', cssUri.toString())
+    .replace('{{BACKGROUND_URI}}', backgroundUri.toString())
+    .replace('{{WALK_SHEET_URI}}', walkSheetUri.toString())
+    .replace('{{WEBVIEW_JS_URI}}', webviewJsUri.toString())
+    .replace('{{NONCE}}', nonce);
     }
 
     private sendVisibility(): void {
